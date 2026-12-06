@@ -1,0 +1,381 @@
+/* ============================================================
+   PhoneTrack Pro — Shared Interactive Styles  (shared.css)
+   ============================================================ */
+
+/* ── Page Enter / Leave Transitions ── */
+/* Animate opacity only on body so transform never creates a containing block for position:fixed elements */
+body {
+    animation: pageEnter 0.35s ease both;
+}
+@keyframes pageEnter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+body.page-leaving {
+    opacity: 0 !important;
+    transition: opacity 0.22s ease !important;
+    animation: none !important;
+}
+
+/* ============================================================
+   LIGHT THEME
+   ============================================================ */
+[data-theme="light"] {
+    --bg-primary: #f1f5f9;
+    --bg-secondary: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(0, 0, 0, 0.07);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --accent-1: #4f46e5;
+    --accent-2: #7c3aed;
+    --accent-3: #0891b2;
+    --accent-4: #e11d48;
+    --accent-5: #059669;
+    --glow-1: rgba(79,70,229,0.25);
+}
+
+[data-theme="light"] .bg-aurora { opacity: 0.12; }
+
+[data-theme="light"] nav {
+    background: rgba(241,245,249,0.92);
+    border-bottom-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .particle { opacity: 0.25; }
+
+[data-theme="light"] .nav-brand {
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-3));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .page-header h1 {
+    background: linear-gradient(135deg, #0f172a 0%, var(--accent-1) 50%, var(--accent-3) 100%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .form-input,
+[data-theme="light"] .form-textarea,
+[data-theme="light"] .form-select {
+    background: rgba(255,255,255,0.85);
+    border-color: rgba(0,0,0,0.1);
+    color: var(--text-primary);
+}
+[data-theme="light"] .form-input:focus,
+[data-theme="light"] .form-textarea:focus,
+[data-theme="light"] .form-select:focus {
+    background: #fff;
+    box-shadow: 0 0 20px rgba(79,70,229,0.1);
+}
+[data-theme="light"] .form-input::placeholder,
+[data-theme="light"] .form-textarea::placeholder { color: rgba(71,85,105,0.5); }
+[data-theme="light"] .form-select option { background: #fff; color: #0f172a; }
+
+[data-theme="light"] .search-input {
+    background: rgba(255,255,255,0.9);
+    color: var(--text-primary);
+}
+[data-theme="light"] .search-input::placeholder { color: var(--text-secondary); }
+
+[data-theme="light"] .action-btn,
+[data-theme="light"] .filter-btn {
+    background: rgba(255,255,255,0.6);
+    color: var(--text-secondary);
+}
+[data-theme="light"] .action-btn:hover,
+[data-theme="light"] .filter-btn:hover,
+[data-theme="light"] .filter-btn.active {
+    background: rgba(79,70,229,0.08);
+    color: var(--text-primary);
+}
+
+[data-theme="light"] .btn-edit { background: rgba(79,70,229,0.08); color: #4f46e5; }
+[data-theme="light"] .btn-edit:hover { background: rgba(79,70,229,0.16); }
+[data-theme="light"] .btn-delete { background: rgba(225,29,72,0.06); color: #e11d48; }
+[data-theme="light"] .btn-delete:hover { background: rgba(225,29,72,0.12); }
+
+[data-theme="light"] .submit-btn { box-shadow: 0 4px 16px rgba(79,70,229,0.2); }
+
+[data-theme="light"] .modal-overlay,
+[data-theme="light"] .success-overlay {
+    background: rgba(241,245,249,0.85);
+}
+[data-theme="light"] .modal-box,
+[data-theme="light"] .success-box {
+    background: #fff;
+    border-color: rgba(0,0,0,0.08);
+    box-shadow: 0 20px 56px rgba(15,23,42,0.12);
+}
+[data-theme="light"] .modal-close:hover,
+[data-theme="light"] .toast-close:hover,
+[data-theme="light"] .shortcuts-close:hover {
+    background: rgba(0,0,0,0.06);
+    color: var(--text-primary);
+}
+[data-theme="light"] .brand-apple { background: rgba(79,70,229,0.12); color: #4338ca; }
+[data-theme="light"] .brand-samsung { background: rgba(8,145,178,0.12); color: #0e7490; }
+[data-theme="light"] .brand-google { background: rgba(225,29,72,0.12); color: #be123c; }
+[data-theme="light"] .brand-oneplus { background: rgba(217,119,6,0.14); color: #b45309; }
+[data-theme="light"] .brand-xiaomi { background: rgba(124,58,237,0.12); color: #6d28d9; }
+[data-theme="light"] .brand-sony { background: rgba(5,150,105,0.12); color: #047857; }
+[data-theme="light"] .brand-default { background: rgba(71,85,105,0.12); color: #334155; }
+
+[data-theme="light"] .preview-card { background: rgba(241,245,249,0.6); border-color: rgba(79,70,229,0.15); }
+
+[data-theme="light"] .tab-btn { color: var(--text-secondary); border-color: rgba(0,0,0,0.08); }
+[data-theme="light"] .tab-btn:hover { color: var(--text-primary); }
+[data-theme="light"] .tab-btn.active { background: rgba(79,70,229,0.1); color: var(--accent-1); border-color: var(--accent-1); }
+
+[data-theme="light"] .activity-item:hover { background: rgba(79,70,229,0.03); }
+
+[data-theme="light"] ::-webkit-scrollbar-track { background: #f1f5f9; }
+[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(79,70,229,0.2); }
+
+/* ============================================================
+   THEME TOGGLE BUTTON
+   ============================================================ */
+.theme-toggle {
+    width: 40px; height: 40px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    line-height: 1;
+}
+.theme-toggle:hover {
+    background: rgba(99,102,241,0.15);
+    color: var(--text-primary);
+    border-color: var(--accent-1);
+    transform: rotate(20deg) scale(1.08);
+}
+[data-theme="light"] .theme-toggle {
+    background: rgba(0,0,0,0.04);
+}
+
+/* ============================================================
+   TOAST NOTIFICATIONS
+   ============================================================ */
+.toast-container {
+    position: fixed; top: 76px; right: 20px; z-index: 9999;
+    display: flex; flex-direction: column; gap: 10px;
+    pointer-events: none; max-width: 380px; width: 100%;
+}
+.toast {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    background: rgba(17,24,39,0.96);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.08);
+    color: #f1f5f9;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    pointer-events: auto;
+    transform: translateX(120%);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(.22,.61,.36,1), opacity 0.4s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+[data-theme="light"] .toast {
+    background: rgba(255,255,255,0.96);
+    border-color: rgba(0,0,0,0.08);
+    color: #0f172a;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+.toast-visible { transform: translateX(0); opacity: 1; }
+.toast-removing { animation: toastOut 0.3s ease forwards; }
+@keyframes toastOut { to { transform: translateX(120%); opacity: 0; } }
+
+.toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.toast-message { flex: 1; line-height: 1.4; }
+.toast-close {
+    background: none; border: none; color: rgba(148,163,184,0.7);
+    font-size: 1rem; cursor: pointer; padding: 2px 6px;
+    border-radius: 6px; transition: all 0.2s; flex-shrink: 0;
+}
+.toast-close:hover { color: var(--text-primary); background: rgba(255,255,255,0.08); }
+
+.toast-success { border-left: 3px solid #10b981; }
+.toast-error   { border-left: 3px solid #f43f5e; }
+.toast-warning { border-left: 3px solid #f59e0b; }
+.toast-info    { border-left: 3px solid #6366f1; }
+
+/* ============================================================
+   NAV LOW-STOCK BADGE
+   ============================================================ */
+.nav-badge {
+    position: absolute; top: -4px; right: -4px;
+    background: #f43f5e; color: #fff;
+    font-size: 0.6rem; font-weight: 800;
+    min-width: 18px; height: 18px; border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 5px;
+    box-shadow: 0 2px 8px rgba(244,63,94,0.5);
+    animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+/* ============================================================
+   KEYBOARD SHORTCUTS OVERLAY
+   ============================================================ */
+.shortcuts-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(10,14,26,0.82);
+    backdrop-filter: blur(14px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.shortcuts-overlay.show { opacity: 1; pointer-events: auto; }
+
+[data-theme="light"] .shortcuts-overlay { background: rgba(241,245,249,0.85); }
+
+.shortcuts-box {
+    background: rgba(17,24,39,0.97);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 28px 32px;
+    max-width: 420px; width: 90%;
+    transform: scale(0.92);
+    transition: transform 0.3s cubic-bezier(.22,.61,.36,1);
+}
+.shortcuts-overlay.show .shortcuts-box { transform: scale(1); }
+
+[data-theme="light"] .shortcuts-box {
+    background: rgba(255,255,255,0.97);
+    border-color: rgba(0,0,0,0.08);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+}
+
+.shortcuts-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px;
+}
+.shortcuts-header h3 { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+.shortcuts-close {
+    background: none; border: none; color: var(--text-secondary);
+    font-size: 1.2rem; cursor: pointer; padding: 4px 8px; border-radius: 8px;
+    transition: all 0.2s;
+}
+.shortcuts-close:hover { color: var(--text-primary); background: rgba(255,255,255,0.08); }
+
+.shortcuts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.shortcut {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.85rem; color: var(--text-secondary);
+}
+kbd {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 28px; height: 28px; padding: 0 8px;
+    background: rgba(99,102,241,0.12);
+    border: 1px solid rgba(99,102,241,0.2);
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    color: var(--accent-1);
+    line-height: 1;
+}
+
+/* ============================================================
+   CONFIRM DIALOG
+   ============================================================ */
+.confirm-overlay {
+    position: fixed; inset: 0; z-index: 10000;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+    background: rgba(10,14,26,0.85);
+    backdrop-filter: blur(12px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.confirm-overlay.show { opacity: 1; pointer-events: auto; }
+
+[data-theme="light"] .confirm-overlay { background: rgba(241,245,249,0.85); }
+
+.confirm-box {
+    background: rgba(17,24,39,0.97);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px; padding: 28px;
+    max-width: 400px; width: 100%;
+    text-align: center;
+    transform: scale(0.92);
+    transition: transform 0.3s cubic-bezier(.22,.61,.36,1);
+}
+.confirm-overlay.show .confirm-box { transform: scale(1); }
+
+[data-theme="light"] .confirm-box {
+    background: rgba(255,255,255,0.97);
+    border-color: rgba(0,0,0,0.08);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+}
+
+.confirm-box h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--text-primary); }
+.confirm-box p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px; line-height: 1.5; }
+
+.confirm-actions { display: flex; gap: 12px; }
+.confirm-btn-cancel, .confirm-btn-ok {
+    flex: 1; padding: 12px; border-radius: 12px;
+    font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; transition: all 0.25s ease; border: none;
+}
+.confirm-btn-cancel {
+    background: rgba(148,163,184,0.1);
+    color: var(--text-secondary);
+    border: 1px solid var(--glass-border);
+}
+.confirm-btn-cancel:hover { color: var(--text-primary); background: rgba(148,163,184,0.18); }
+.confirm-btn-ok.confirm-danger {
+    background: linear-gradient(135deg, #be123c, #f43f5e);
+    color: #fff;
+}
+.confirm-btn-ok.confirm-danger:hover { box-shadow: 0 8px 24px rgba(244,63,94,0.35); transform: translateY(-1px); }
+.confirm-btn-ok.confirm-primary {
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    color: #fff;
+}
+.confirm-btn-ok.confirm-primary:hover { box-shadow: 0 8px 24px rgba(99,102,241,0.35); transform: translateY(-1px); }
+
+/* ============================================================
+   STATUS BAR
+   ============================================================ */
+.status-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    padding: 8px 24px;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.72rem; color: var(--text-secondary);
+    font-family: 'Inter', sans-serif;
+}
+[data-theme="light"] .status-bar {
+    background: rgba(255,255,255,0.94);
+    border-top-color: rgba(0,0,0,0.06);
+}
+.status-bar-left, .status-bar-right {
+    display: flex; align-items: center; gap: 16px;
+}
+.status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 6px rgba(16,185,129,0.5);
+    animation: statusPulse 2s ease-in-out infinite;
+}
+@keyframes statusPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+.status-shortcut { opacity: 0.5; }
+.status-bar kbd {
+    min-width: auto; height: auto; padding: 1px 5px;
+    font-size: 0.65rem; border-radius: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+    .toast-container { left: 12px; right: 12px; max-width: none; top: 70px; }
+    .shortcuts-grid { grid-template-columns: 1fr; }
+    .status-bar { flex-direction: column; gap: 4px; padding: 6px 16px; text-align: center; }
+    .status-bar-left, .status-bar-right { justify-content: center; }
+    .status-shortcut { display: none; }
+}
